@@ -1,14 +1,7 @@
-# Remotely Operated Rescue Boat — FPV Water Rescue System
+ Remotely Operated Rescue Boat — FPV Water Rescue System
+Graduation project as a cinematic presentation with scrolling**FPV Camera System for Water Rescue Operation Using Remotely Operated Rescue Boat – Design and Development
 
-A cinematic, scroll-driven presentation for the graduation project
-**"Design and Development of a Remotely Operated Rescue Boat with FPV
-Camera System for Water Rescue Operations."**
-
-Built with vanilla HTML5, CSS3, and ES6 JavaScript — **no frontend
-framework** — using Three.js for the 3D scene and GSAP for every
-animation. The entire boat is modeled procedurally out of Three.js
-primitives, so the project has zero binary asset dependencies and runs
-identically on any machine right after `npm install`.
+Built with vanilla HTML5, CSS3 and ES6 JavaScript — **no frontend framework**. Three.js for 3D scene and GSAP for all animations. The whole boat is procedurally modeled using Three.js primitives, meaning the project has zero binary asset dependencies, and runs exactly the same on any machine right after `npm install`.
 
 ## Running it locally in VS Code
 
