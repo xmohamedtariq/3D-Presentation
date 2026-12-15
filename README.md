@@ -1,7 +1,7 @@
  Remotely Operated Rescue Boat — FPV Water Rescue System
 Graduation project as a cinematic presentation with scrolling**FPV Camera System for Water Rescue Operation Using Remotely Operated Rescue Boat – Design and Development
 
-Built with vanilla HTML5, CSS3 and ES6 JavaScript — **no frontend framework**. Three.js for 3D scene and GSAP for all animations. The whole boat is procedurally modeled using Three.js primitives, meaning the project has zero binary asset dependencies, and runs exactly the same on any machine right after `npm install`.
+Built with vanilla HTML5, CSS3 and ES6 JavaScript — **no frontend framework**. Three.js for 3D scene and GSAP for all animations. The boat is modeled with Three.js primitives. The geometry is generated in the browser and does not need separately downloaded 3D assets.
 
 ## Running it locally in VS Code
 
@@ -10,9 +10,7 @@ npm install
 npm run dev
 ```
 
-Vite will start a dev server (default `http://localhost:5173`) and open
-it automatically. Any edit to the `src/` files hot-reloads in the
-browser.
+Vite requests port `5173` and opens the browser automatically. If that port is unavailable, use the URL printed in the terminal. The presentation source files are tracked at the repository root.
 
 To build a static, production-ready bundle:
 
@@ -36,32 +34,15 @@ npm run preview   # serves the dist/ output locally to sanity-check it
 
 ## Project structure
 
-```
-index.html                 Landing hero + all 18 presentation sections
-src/
-  style.css                 Full design system: tokens, layout, glassmorphism, HUD
-  main.js                    Boot sequence + render loop; wires every module together
-  scene.js                    Renderer, fog, animated water surface
-  camera.js                   Camera presets, GSAP transitions, mouse parallax, orbit mode
-  lighting.js                 Ambient / directional / spotlights / rescue-orange accent light
-  animations.js                Landing intro timeline, scroll reveals, boat assembly timeline
-  components/
-    boatParts.js                Procedural geometry for all 9 boat subsystems
-    infoData.js                 Copy + specs for each component's info card
-    InfoCard.js                 Info card modal controller
-    Labels.js                   3D → 2D projected component callouts
-    Navigation.js                Dot rail, progress bar, wheel/keyboard paging, control bar
-    LoadingScreen.js             Loading ring + percentage
-    ParticleField.js             Ambient drifting particle field
-    AudioManager.js              Optional ambient music / SFX with graceful fallback
-    HUD.js                       Sonar-sweep signature navigation readout
-  assets/
-    models/   icons/   textures/   Reserved for future asset-based upgrades (see each README.txt)
-public/
-  audio/                        Drop ambient.mp3 / click.mp3 here to enable audio (optional)
-package.json
-vite.config.js
-```
+| File or group | Responsibility |
+| --- | --- |
+| `index.html`, `style.css` | Presentation sections and visual styles |
+| `main.js` | Application entry point and render loop |
+| `scene.js`, `camera.js`, `lighting.js` | Scene, camera movement, and lighting |
+| `boatParts.js`, `animations.js` | Boat geometry and assembly animation |
+| `Navigation.js`, `HUD.js`, `Labels.js`, `InfoCard.js` | Navigation, overlays, and component details |
+| `infoData.js`, `AudioManager.js`, `LoadingScreen.js`, `ParticleField.js` | Component copy, audio, loading, and particles |
+| `package.json`, `vite.config.js` | Dependencies and build configuration |
 
 ## Design language
 
@@ -83,7 +64,7 @@ Every boat component — hull, deck, flight controller, ESCs, FPV camera,
 RF receiver, rescue pump, battery, and twin thrusters — is built from
 primitive Three.js geometry (boxes, capsules, cylinders, cones, tori)
 rather than an imported model, so there is nothing to download or
-license to get the assembly sequence working. `src/components/boatParts.js`
+license to get the assembly sequence working. `boatParts.js`
 is intentionally the place to swap in real glTF models later if the
 project moves from a concept presentation to production CAD assets.
 
