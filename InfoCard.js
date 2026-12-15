@@ -14,6 +14,10 @@ export function createInfoCard() {
   const descEl = document.getElementById('info-card-desc');
   const specsEl = document.getElementById('info-card-specs');
 
+  let previousFocus = null;
+  card.setAttribute('aria-labelledby', titleEl.id);
+  card.setAttribute('aria-describedby', descEl.id);
+
   function open(componentId) {
     const data = componentInfo[componentId];
     if (!data) return;
@@ -34,13 +38,19 @@ export function createInfoCard() {
       specsEl.appendChild(row);
     });
 
+    if (!overlay.classList.contains('visible')) previousFocus = document.activeElement;
     overlay.classList.add('visible');
     overlay.setAttribute('aria-hidden', 'false');
+    closeBtn.focus();
   }
 
   function close() {
+    if (!overlay.classList.contains('visible')) return;
+
     overlay.classList.remove('visible');
     overlay.setAttribute('aria-hidden', 'true');
+    if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+    previousFocus = null;
   }
 
   closeBtn.addEventListener('click', close);
@@ -51,6 +61,13 @@ export function createInfoCard() {
     if (e.key === 'Escape' && overlay.classList.contains('visible')) close();
   });
   card.addEventListener('click', (e) => e.stopPropagation());
+  overlay.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+
+    // The close button is the dialog's only interactive control.
+    e.preventDefault();
+    closeBtn.focus();
+  });
 
   // Any element in the document tagged with data-component opens the card.
   document.querySelectorAll('[data-component]').forEach((el) => {
