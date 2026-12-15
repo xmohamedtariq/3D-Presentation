@@ -6,14 +6,14 @@ import { createCameraRig } from './camera.js';
 import { createLighting } from './lighting.js';
 import { assembleBoat, initSlideReveals, playLandingIntro } from './animations.js';
 
-import { createBoatParts } from './components/boatParts.js';
-import { createLabels } from './components/Labels.js';
-import { createInfoCard } from './components/InfoCard.js';
-import { createNavigation } from './components/Navigation.js';
-import { createLoadingScreen } from './components/LoadingScreen.js';
-import { createParticleField } from './components/ParticleField.js';
-import { createAudioManager } from './components/AudioManager.js';
-import { createHUD } from './components/HUD.js';
+import { createBoatParts } from './boatParts.js';
+import { createLabels } from './Labels.js';
+import { createInfoCard } from './InfoCard.js';
+import { createNavigation } from './Navigation.js';
+import { createLoadingScreen } from './LoadingScreen.js';
+import { createParticleField } from './ParticleField.js';
+import { createAudioManager } from './AudioManager.js';
+import { createHUD } from './HUD.js';
 
 const loading = createLoadingScreen();
 loading.setProgress(8);
